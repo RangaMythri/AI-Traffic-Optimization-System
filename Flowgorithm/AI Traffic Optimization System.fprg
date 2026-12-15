@@ -1,0 +1,255 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="System_level PSAT"/>
+        <attribute name="authors" value="pendy"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-15 02:02:30 PM"/>
+        <attribute name="created" value="cGVuZHk7U1JFRU5JVkFBU1A7MjAyNi0xMS0xNTsxMToyMDowMyBBTTsyNjMx"/>
+        <attribute name="edited" value="cGVuZHk7U1JFRU5JVkFBU1A7MjAyNi0xMS0xNTswMTowNDo1MiBQTTsxOzI3NTk="/>
+        <attribute name="edited" value="eWVhcjE7RUNFQ0wtU1lTMjg7MjAyNi0xMS0xNzsxMjoyODoxMiBQTTsyOzI2MjU="/>
+        <attribute name="edited" value="SFA7REVTS1RPUC1GTFMxVDQwOzIwMjYtMTItMTU7MDI6MDI6MzAgUE07MTsyNTc1"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="countA, countB, countC, countD, Totalvehicles" type="Integer" array="False" size=""/>
+            <output expression="&quot;Enter the Number of vehices on lane A&quot;" newline="True"/>
+            <input variable="countA"/>
+            <output expression="&quot;Enter the Number of vehices on lane B&quot;" newline="True"/>
+            <input variable="countB"/>
+            <output expression="&quot;Enter the Number of vehices on lane C&quot;" newline="True"/>
+            <input variable="countC"/>
+            <output expression="&quot;Enter the Number of vehices on lane D&quot;" newline="True"/>
+            <input variable="countD"/>
+            <assign variable="Totalvehicles" expression="countA+countB+countC+countD"/>
+            <if expression="countA&gt;=0 and countA&lt;20">
+                <then>
+                    <output expression="&quot;Low congestion&quot;" newline="True"/>
+                </then>
+                <else>
+                    <if expression="countA&gt;=20 and countA&lt;40">
+                        <then>
+                            <output expression="&quot;Mid congestion&quot;" newline="True"/>
+                        </then>
+                        <else>
+                            <if expression="countA&gt;40">
+                                <then>
+                                    <output expression="&quot;High congestion&quot;" newline="True"/>
+                                </then>
+                                <else/>
+                            </if>
+                        </else>
+                    </if>
+                </else>
+            </if>
+            <if expression="countB&gt;=0 and countB&lt;20">
+                <then>
+                    <output expression="&quot;Low congestion&quot;" newline="True"/>
+                </then>
+                <else>
+                    <if expression="countB&gt;=20 and countB&lt;40">
+                        <then>
+                            <output expression="&quot;Mid congestion&quot;" newline="True"/>
+                        </then>
+                        <else>
+                            <if expression="countB&gt;40">
+                                <then>
+                                    <output expression="&quot;High congestion&quot;" newline="True"/>
+                                </then>
+                                <else/>
+                            </if>
+                        </else>
+                    </if>
+                </else>
+            </if>
+            <if expression="countC&gt;=0 and countC&lt;20">
+                <then>
+                    <output expression="&quot;Low congestion&quot;" newline="True"/>
+                </then>
+                <else>
+                    <if expression="countC&gt;=20 and countC&lt;40">
+                        <then>
+                            <output expression="&quot;Mid congestion&quot;" newline="True"/>
+                        </then>
+                        <else>
+                            <if expression="countC&gt;40">
+                                <then>
+                                    <output expression="&quot;High congestion&quot;" newline="True"/>
+                                </then>
+                                <else/>
+                            </if>
+                        </else>
+                    </if>
+                </else>
+            </if>
+            <declare name="greenA, greenB, greenC, greenD" type="Integer" array="False" size=""/>
+            <output expression="&quot;Enter the green signal predictions for route A&quot;" newline="True"/>
+            <input variable="greenA"/>
+            <output expression="&quot;Enter the green signal predictions for route B&quot;" newline="True"/>
+            <input variable="greenB"/>
+            <output expression="&quot;Enter the green signal predictions for route C&quot;" newline="True"/>
+            <input variable="greenC"/>
+            <output expression="&quot;Enter the green signal predictions for route D&quot;" newline="True"/>
+            <input variable="greenD"/>
+            <declare name="i, j, u, v" type="Integer" array="False" size=""/>
+            <declare name="currentNode, routelength, newcost, minDistance, edgeCost" type="Integer" array="False" size=""/>
+            <declare name="distance, previous, route" type="Integer" array="True" size="6"/>
+            <declare name="cost" type="Integer" array="True" size="36"/>
+            <declare name="visited" type="Boolean" array="True" size="6"/>
+            <for variable="i" start="0" end="35" direction="inc" step="1">
+                <assign variable="cost[i]" expression="999"/>
+            </for>
+            <assign variable="cost[1]" expression="4"/>
+            <assign variable="cost[3]" expression="2"/>
+            <assign variable="cost[6]" expression="4"/>
+            <assign variable="cost[8]" expression="5"/>
+            <assign variable="cost[10]" expression="4"/>
+            <assign variable="cost[13]" expression="5"/>
+            <assign variable="cost[17]" expression="3"/>
+            <assign variable="cost[18]" expression="2"/>
+            <assign variable="cost[22]" expression="3"/>
+            <assign variable="cost[25]" expression="4"/>
+            <assign variable="cost[27]" expression="3"/>
+            <assign variable="cost[29]" expression="6"/>
+            <assign variable="cost[32]" expression="3"/>
+            <assign variable="cost[34]" expression="6"/>
+            <if expression="countA&gt;=40">
+                <then>
+                    <assign variable="cost[1]" expression="cost[1]+10"/>
+                    <assign variable="cost[3]" expression="cost[3]+10"/>
+                </then>
+                <else/>
+            </if>
+            <if expression="countB&gt;=40">
+                <then>
+                    <assign variable="cost[6]" expression="cost[6]+10"/>
+                    <assign variable="cost[8]" expression="cost[8]+10"/>
+                    <assign variable="cost[10]" expression="cost[10]+10"/>
+                </then>
+                <else/>
+            </if>
+            <if expression="countC&gt;=40">
+                <then>
+                    <assign variable="cost[13]" expression="cost[13]+10"/>
+                    <assign variable="cost[17]" expression="cost[17]+10"/>
+                </then>
+                <else/>
+            </if>
+            <if expression="countD&gt;=40">
+                <then>
+                    <assign variable="cost[18]" expression="cost[18]+10"/>
+                    <assign variable="cost[22]" expression="cost[22]+10"/>
+                </then>
+                <else/>
+            </if>
+            <for variable="i" start="0" end="5" direction="inc" step="1">
+                <assign variable="distance[i]" expression="999"/>
+                <assign variable="previous[i]" expression="-1"/>
+                <assign variable="visited[i]" expression="false"/>
+            </for>
+            <assign variable="distance[0]" expression="0"/>
+            <for variable="i" start="0" end="5" direction="inc" step="1">
+                <assign variable="u" expression="-1"/>
+                <assign variable="minDistance" expression="999"/>
+                <for variable="j" start="0" end="5" direction="inc" step="1">
+                    <if expression="visited[j]=false and distance[j]&lt;minDistance">
+                        <then>
+                            <assign variable="minDistance" expression="distance[j]"/>
+                            <assign variable="u" expression="j"/>
+                        </then>
+                        <else/>
+                    </if>
+                </for>
+                <if expression="u!=-1">
+                    <then>
+                        <assign variable="visited[u]" expression="true"/>
+                        <for variable="v" start="0" end="5" direction="inc" step="1">
+                            <assign variable="edgeCost" expression="cost[u*6+v]"/>
+                            <if expression="edgeCost&lt;999 and visited[v]=false">
+                                <then>
+                                    <assign variable="newCost" expression="distance[u]+edgeCost"/>
+                                    <if expression="newCost&lt;distance[v]">
+                                        <then>
+                                            <assign variable="distance[v]" expression="newCost"/>
+                                            <assign variable="previous[v]" expression="u"/>
+                                        </then>
+                                        <else/>
+                                    </if>
+                                </then>
+                                <else/>
+                            </if>
+                        </for>
+                    </then>
+                    <else/>
+                </if>
+            </for>
+            <if expression="distance[5]=999">
+                <then>
+                    <output expression="&quot;No route available&quot;" newline="True"/>
+                </then>
+                <else>
+                    <output expression="&quot;Shortest distance: &quot;" newline="True"/>
+                    <assign variable="routelength" expression="0"/>
+                    <assign variable="currentNode" expression="5"/>
+                    <while expression="currentNode!=-1">
+                        <assign variable="route[routeLength]" expression="currentNode"/>
+                        <assign variable="routelength" expression="routelength+1"/>
+                        <if expression="currentnode==0">
+                            <then>
+                                <assign variable="currentNode" expression="-1"/>
+                            </then>
+                            <else>
+                                <assign variable="currentNode" expression="previous[currentNode]"/>
+                            </else>
+                        </if>
+                    </while>
+                    <for variable="i" start="routeLength-1" end="0" direction="dec" step="1">
+                        <if expression="route[i]==0">
+                            <then>
+                                <output expression="&quot;A&quot;" newline="True"/>
+                            </then>
+                            <else>
+                                <if expression="route[i]==1">
+                                    <then>
+                                        <output expression="&quot;B&quot;" newline="True"/>
+                                    </then>
+                                    <else>
+                                        <if expression="route[i]==2">
+                                            <then>
+                                                <output expression="&quot;C&quot;" newline="True"/>
+                                            </then>
+                                            <else>
+                                                <if expression="route[i]==3">
+                                                    <then>
+                                                        <output expression="&quot;D&quot;" newline="True"/>
+                                                    </then>
+                                                    <else>
+                                                        <if expression="route[i]==4">
+                                                            <then>
+                                                                <output expression="&quot;E&quot;" newline="True"/>
+                                                            </then>
+                                                            <else>
+                                                                <if expression="route[i]==5">
+                                                                    <then>
+                                                                        <output expression="&quot;H&quot;" newline="True"/>
+                                                                    </then>
+                                                                    <else/>
+                                                                </if>
+                                                            </else>
+                                                        </if>
+                                                    </else>
+                                                </if>
+                                            </else>
+                                        </if>
+                                    </else>
+                                </if>
+                            </else>
+                        </if>
+                    </for>
+                </else>
+            </if>
+            <output expression="&quot;estimated route time:&quot;&amp;distance[5]" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>
